@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product - BulkPlainTshirt.com</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-bottom">
+                <div class="sales-counter">
+                    <span class="sales-text">2,89,562 pcs sold in October 2025 (Last Month)</span>
+                    <span class="icon">📈</span>
+                    <span class="icon">🌿</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-action">Pricing</button>
+                    <button class="btn-action cart-btn">
+                        Cart
+                        <span class="cart-badge">867</span>
+                    </button>
+                    <button class="btn-action">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="company-title-section">
+        <div class="company-title-content">
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <div class="logo">
+                        <span class="logo-srs">
+                            <span class="logo-s-blue">S</span><span class="logo-rs">RS</span>
+                        </span>
+                        <span class="logo-fabrics">FABRICS</span>
+                    </div>
+                </a>
+            </div>
+            <p class="company-tagline">Own Knitted Blank Wears</p>
+        </div>
+    </div>
+
+    <nav class="product-categories">
+        <button class="menu-toggle">☰</button>
+        <div class="category-buttons">
+            <button class="category-btn" data-category="oversize-210gsm">Oversize 210gsm</button>
+            <button class="category-btn" data-category="oversize-240gsm">Oversize 240gsm</button>
+            <button class="category-btn" data-category="kids-rneck">Kids Rneck</button>
+            <button class="category-btn" data-category="oversize-180gsm">Oversize 180gsm</button>
+            <button class="category-btn" data-category="true-bio-rneck">True Bio Rneck</button>
+            <button class="category-btn" data-category="bio-rneck">Bio Rneck</button>
+            <button class="category-btn" data-category="non-bio-rneck">Non Bio Rneck</button>
+            <button class="category-btn" data-category="sublimation-tshirt">Sublimation tshirt</button>
+            <button class="category-btn" data-category="premium-polo">Premium Polo</button>
+            <button class="category-btn" data-category="cotton-polo">Cotton Polo</button>
+            <button class="category-btn" data-category="zip-hoodie">Zip Hoodie</button>
+            <button class="category-btn" data-category="hoodie-320gsm-1">Hoodie 320gsm-1</button>
+            <button class="category-btn" data-category="hoodie-320gsm-2">Hoodie 320gsm-2</button>
+            <button class="category-btn" data-category="sweatshirt">Sweatshirt</button>
+            <button class="category-btn" data-category="sweatshirt-2">Sweatshirt-2</button>
+            <button class="category-btn" data-category="boxy-fit">Boxy Fit</button>
+            <button class="category-btn" data-category="varsity">Varsity</button>
+            <button class="category-btn" data-category="shorts">Shorts</button>
+            <button class="category-btn" data-category="dropsho-hoodie-430gsm">Dropsho Hoodie 430gsm</button>
+            <button class="category-btn" data-category="hoodie-430gsm-2">Hoodie 430gsm-2</button>
+            <button class="category-btn" data-category="acidwash-os">AcidWash OS</button>
+            <button class="category-btn" data-category="acidwash-rf">AcidWash RF</button>
+        </div>
+    </nav>
+
+    <main class="product-details">
+        <div class="product-header">
+            <button class="stock-alert">
+                <span>🔔</span> Stock Alert
+            </button>
+            <div class="product-links">
+                <a href="#photos">#Photos</a>
+                <a href="#sizechart">#SizeChart</a>
+                <button class="btn-add-cart">Add to cart</button>
+            </div>
+        </div>
+
+        <div class="product-banner">
+            <p id="product-description">Loading product...</p>
+        </div>
+
+        <div class="tables-container">
+            <table class="availability-table">
+                <thead>
+                    <tr>
+                        <th id="product-code">PRODUCT</th>
+                        <th>S</th>
+                        <th>M</th>
+                        <th>L</th>
+                        <th>XL</th>
+                        <th>XXL</th>
+                    </tr>
+                </thead>
+                <tbody id="availability-body">
+                    <!-- Will be populated by JavaScript -->
+                </tbody>
+            </table>
+
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Size</th>
+                        <th>More than 9pcs</th>
+                        <th>Less than 9pcs</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>S to XXL</td>
+                        <td id="bulk-price">175₹</td>
+                        <td id="single-price">210₹</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="product-footer">
+            <button class="btn-secondary">Photos</button>
+            <button class="btn-secondary">SizeChart</button>
+            <button class="btn-install">Install App</button>
+        </div>
+    </main>
+
+    <footer>
+        <p class="footer-text">
+            <span class="quote-icon">"</span>
+            Wholesale plain t shirts manufacturer in India with huge ready stock. Perfect for t shirt printing businesses and bulk
+        </p>
+    </footer>
+
+    <script>
+        // Product data
+        const products = {
+            'oversize-210gsm': {
+                name: 'Oversize 210gsm',
+                description: 'Oversized Drop Shoulder 210gsm, Terry Cotton Loopknit Heavy Gauge, 100% Cotton Supercombed Red Lable Premium Fabric',
+                code: 'OS210',
+                colors: ['Black', 'White', 'Lavender', 'Beige', 'Red', 'Sage Green', 'Brown', 'Off-white', 'Orange', 'Navy'],
+                bulkPrice: 175,
+                singlePrice: 210
+            },
+            'oversize-240gsm': {
+                name: 'Oversize 240gsm',
+                description: 'Oversized Drop Shoulder 240gsm, Premium Terry Cotton Loopknit, 100% Cotton Supercombed Fabric',
+                code: 'OS240',
+                colors: ['Black', 'White', 'Navy', 'Gray', 'Red', 'Sage Green'],
+                bulkPrice: 195,
+                singlePrice: 230
+            },
+            'kids-rneck': {
+                name: 'Kids Round Neck',
+                description: 'Kids Round Neck T-Shirt, 100% Cotton, Soft Comfortable Fabric, Perfect for Children',
+                code: 'KRN',
+                colors: ['Black', 'White', 'Red', 'Blue', 'Yellow', 'Pink', 'Green'],
+                bulkPrice: 120,
+                singlePrice: 150
+            },
+            'oversize-180gsm': {
+                name: 'Oversize 180gsm',
+                description: 'Oversized Drop Shoulder 180gsm, Lightweight Terry Cotton, 100% Cotton Supercombed Fabric',
+                code: 'OS180',
+                colors: ['Black', 'White', 'Lavender', 'Beige', 'Red', 'Sage Green'],
+                bulkPrice: 160,
+                singlePrice: 190
+            },
+            'true-bio-rneck': {
+                name: 'True Bio Round Neck',
+                description: 'True Bio Round Neck T-Shirt, 100% Organic Cotton, Eco-Friendly, Biodegradable',
+                code: 'TBRN',
+                colors: ['Black', 'White', 'Natural', 'Beige'],
+                bulkPrice: 180,
+                singlePrice: 220
+            },
+            'bio-rneck': {
+                name: 'Bio Round Neck',
+                description: 'Bio Round Neck T-Shirt, 100% Cotton Bio-Washed, Soft Feel, Premium Quality',
+                code: 'BRN',
+                colors: ['Black', 'White', 'Navy', 'Gray', 'Red'],
+                bulkPrice: 155,
+                singlePrice: 185
+            },
+            'non-bio-rneck': {
+                name: 'Non Bio Round Neck',
+                description: 'Non Bio Round Neck T-Shirt, 100% Cotton, Standard Quality, Affordable Price',
+                code: 'NBRN',
+                colors: ['Black', 'White', 'Navy', 'Gray', 'Red', 'Blue'],
+                bulkPrice: 140,
+                singlePrice: 170
+            },
+            'sublimation-tshirt': {
+                name: 'Sublimation T-Shirt',
+                description: 'Sublimation T-Shirt, 100% Polyester, Perfect for Printing, Vibrant Colors',
+                code: 'SUB',
+                colors: ['White', 'Light Blue', 'Pink', 'Yellow', 'Light Gray'],
+                bulkPrice: 130,
+                singlePrice: 160
+            },
+            'premium-polo': {
+                name: 'Premium Polo',
+                description: 'Premium Polo Shirt, 100% Cotton Pique, Collared Design, Professional Look',
+                code: 'PP',
+                colors: ['Black', 'White', 'Navy', 'Gray', 'Maroon'],
+                bulkPrice: 250,
+                singlePrice: 300
+            },
+            'cotton-polo': {
+                name: 'Cotton Polo',
+                description: 'Cotton Polo Shirt, 100% Cotton, Classic Collar Design, Comfortable Fit',
+                code: 'CP',
+                colors: ['Black', 'White', 'Navy', 'Gray'],
+                bulkPrice: 220,
+                singlePrice: 270
+            },
+            'zip-hoodie': {
+                name: 'Zip Hoodie',
+                description: 'Zip Hoodie, 320gsm Fleece, Full Zip Front, Hooded Design, Warm and Comfortable',
+                code: 'ZH',
+                colors: ['Black', 'Gray', 'Navy', 'Red', 'Green'],
+                bulkPrice: 450,
+                singlePrice: 550
+            },
+            'hoodie-320gsm-1': {
+                name: 'Hoodie 320gsm',
+                description: 'Hoodie 320gsm, Premium Fleece, Pullover Design, Hooded, Warm and Cozy',
+                code: 'H320-1',
+                colors: ['Black', 'Gray', 'Navy', 'Red'],
+                bulkPrice: 420,
+                singlePrice: 520
+            },
+            'hoodie-320gsm-2': {
+                name: 'Hoodie 320gsm-2',
+                description: 'Hoodie 320gsm Variant 2, Premium Fleece, Different Fit, Hooded Design',
+                code: 'H320-2',
+                colors: ['Black', 'Gray', 'Navy', 'Brown'],
+                bulkPrice: 420,
+                singlePrice: 520
+            },
+            'sweatshirt': {
+                name: 'Sweatshirt',
+                description: 'Sweatshirt, 280gsm Fleece, Crew Neck, Comfortable and Warm',
+                code: 'SW',
+                colors: ['Black', 'Gray', 'Navy', 'Red', 'Green'],
+                bulkPrice: 350,
+                singlePrice: 430
+            },
+            'sweatshirt-2': {
+                name: 'Sweatshirt-2',
+                description: 'Sweatshirt Variant 2, 280gsm Fleece, Different Style, Crew Neck',
+                code: 'SW2',
+                colors: ['Black', 'Gray', 'Navy', 'Maroon'],
+                bulkPrice: 350,
+                singlePrice: 430
+            },
+            'boxy-fit': {
+                name: 'Boxy Fit',
+                description: 'Boxy Fit T-Shirt, Relaxed Fit, 100% Cotton, Modern Style',
+                code: 'BF',
+                colors: ['Black', 'White', 'Navy', 'Gray', 'Red'],
+                bulkPrice: 165,
+                singlePrice: 200
+            },
+            'varsity': {
+                name: 'Varsity',
+                description: 'Varsity Style T-Shirt, Athletic Fit, 100% Cotton, Sporty Design',
+                code: 'VAR',
+                colors: ['Black', 'White', 'Navy', 'Red', 'Gray'],
+                bulkPrice: 180,
+                singlePrice: 220
+            },
+            'shorts': {
+                name: 'Shorts',
+                description: 'Cotton Shorts, Comfortable Fit, Perfect for Summer, 100% Cotton',
+                code: 'SH',
+                colors: ['Black', 'Navy', 'Gray', 'Beige'],
+                bulkPrice: 200,
+                singlePrice: 250
+            },
+            'dropsho-hoodie-430gsm': {
+                name: 'Drop Shoulder Hoodie 430gsm',
+                description: 'Drop Shoulder Hoodie 430gsm, Heavy Fleece, Oversized Fit, Premium Quality',
+                code: 'DSH430',
+                colors: ['Black', 'Gray', 'Navy'],
+                bulkPrice: 550,
+                singlePrice: 680
+            },
+            'hoodie-430gsm-2': {
+                name: 'Hoodie 430gsm-2',
+                description: 'Hoodie 430gsm Variant 2, Heavy Fleece, Different Design, Premium Quality',
+                code: 'H430-2',
+                colors: ['Black', 'Gray', 'Navy', 'Brown'],
+                bulkPrice: 550,
+                singlePrice: 680
+            },
+            'acidwash-os': {
+                name: 'Acid Wash Oversized',
+                description: 'Acid Wash Oversized T-Shirt, Vintage Style, 100% Cotton, Unique Design',
+                code: 'AWOS',
+                colors: ['Black', 'Navy', 'Gray'],
+                bulkPrice: 200,
+                singlePrice: 240
+            },
+            'acidwash-rf': {
+                name: 'Acid Wash Regular Fit',
+                description: 'Acid Wash Regular Fit T-Shirt, Vintage Style, 100% Cotton, Classic Design',
+                code: 'AWRF',
+                colors: ['Black', 'Navy', 'Gray'],
+                bulkPrice: 190,
+                singlePrice: 230
+            }
+        };
+
+        // Get category from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('category') || 'oversize-210gsm';
+        const product = products[category] || products['oversize-210gsm'];
+
+        // Update page content
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update product description
+            document.getElementById('product-description').textContent = product.description;
+            
+            // Update product code
+            document.getElementById('product-code').textContent = product.code;
+            
+            // Update prices
+            document.getElementById('bulk-price').textContent = `${product.bulkPrice}₹`;
+            document.getElementById('single-price').textContent = `${product.singlePrice}₹`;
+            
+            // Update availability table
+            const tbody = document.getElementById('availability-body');
+            tbody.innerHTML = '';
+            product.colors.forEach(color => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${color}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Highlight active category button
+            const activeBtn = document.querySelector(`[data-category="${category}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            
+            // Add click handlers to category buttons
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cat = btn.getAttribute('data-category');
+                    window.location.href = `product.html?category=${cat}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
